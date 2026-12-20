@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>まなびじま たんけん</title>
-<meta name="claude:search" content="小学3年生以上向けの、ひらがな表示の知育ゲーム。ことば・かず・パズル・ちしきの4つの島の12ゲームに、終わりなく続くステージがあり、6つごとにボスが出る。漢字、計算、時計、図形、神経衰弱、英語、生き物、日本と世界のクイズに8問ずつ挑戦し、クリアすると次のステージが開く。正解で星がたまり、10こごとに島のなかまのシールがもらえる。海と島のイラストの学習アプリ、脳トレ、ドリル。">
+<meta name="claude:search" content="小学3年生以上向けの、ひらがな表示の知育ゲーム。ことば・かず・パズル・ちしきの4つの島の12ゲームに、終わりなく続くステージがあり、6つごとにボスが出る。漢字、計算、時計、図形、神経衰弱、英語、生き物、日本と世界のクイズに8問ずつ挑戦し、クリアすると次のステージが開く。正解で星がたまり、ステージをクリアするとスタンプカードにスタンプが1つおされる。10こごとに島のなかまのシールがもらえる。海と島のイラストの学習アプリ、脳トレ、ドリル。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -52,9 +52,16 @@ p,h1,h2,h3,button,span{word-break:keep-all;overflow-wrap:anywhere}
 @media(min-width:760px){.isle{grid-template-columns:1fr 1.3fr}.isle>svg{max-width:none}}
 .games{display:grid;gap:14px}
 .game{background:var(--card);border-radius:22px;padding:16px 18px;box-shadow:0 5px 0 var(--deep)}
-.game h3{font-size:21px}.game nav{display:flex;align-items:center;gap:8px;margin-top:6px}.game nav b{font-size:15px}.game nav button{width:44px;background:none;border:0;font-size:18px}.game nav button:disabled{opacity:.2;cursor:default}
+.game h3{font-size:21px}.pg{display:flex;align-items:center;gap:8px;margin-top:6px}.pg b{font-size:15px}.pg button{width:44px;background:none;border:0;font-size:18px}.pg button:disabled{opacity:.2;cursor:default}
 .lng{grid-template-columns:1fr!important}.lng button{font-size:18px;text-align:left;padding:10px 16px;min-height:56px}
 .mem b{font-size:clamp(14px,4vw,22px)}
+.card{max-width:640px;margin:18px auto 0;background:#fffdf4;color:#0b2e44;border-radius:24px;padding:16px;border:6px solid #ff7d6b;box-shadow:0 6px 0 var(--deep);text-align:center}
+.card .pg{justify-content:center;margin:0}.card ol{list-style:none;margin:10px 0 14px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 6px}
+.card li{display:flex;flex-direction:column;align-items:center}.card li svg{width:100%;max-width:100px}.card li b{font-size:13px;white-space:nowrap;line-height:1.25;margin-top:4px}.card li span{font-size:13px;margin-top:auto}
+.card em{width:100%;max-width:100px;aspect-ratio:1;border:3px dashed #c9bd9a;border-radius:50%;display:grid;place-items:center;font:400 22px "Mochiy Pop One",sans-serif;color:#8a7c54}
+.card .full{font-weight:900;color:#c22a20;font-size:19px}
+.get{display:flex;align-items:center;justify-content:center;gap:16px;background:#fffdf4;color:#0b2e44;border-radius:20px;padding:12px;margin:14px auto;max-width:400px;text-align:left}.get svg{width:100px;flex:none;animation:slam .5s .25s both cubic-bezier(.2,1.6,.5,1)}
+@keyframes slam{from{scale:2.6;opacity:0}60%{scale:.9;opacity:1}}
 .game ol{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .game ol::before{content:"";position:absolute;left:8%;right:8%;top:22px;border-top:5px dotted var(--deep)}
 .game li{display:grid;justify-items:center;gap:5px;position:relative}
@@ -126,7 +133,7 @@ return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}">${ear}${bod
 const base=(g1,g2,x)=>`<svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="168" rx="116" ry="28" fill="#fff" opacity=".35"/><ellipse cx="120" cy="160" rx="106" ry="27" fill="#f3c673"/><ellipse cx="120" cy="154" rx="104" ry="25" fill="#ffe3a3"/><path d="M34 152c4-34 40-50 86-50s82 16 86 50c-30 14-142 14-172 0" fill="${g1}"/><path d="M120 102c46 0 82 16 86 50-16 8-50 11-86 11 46-12 44-46 0-61" fill="${g2}"/>${x}</svg>`;
 const ART=[
 base('#ffa08c','#ef7f6c',`<path d="M120 116C96 98 66 98 44 106V44c22-8 52-8 76 10z" fill="#fff"/><path d="M120 116c24-18 54-18 76-10V44c-22-8-52-8-76 10z" fill="#e6f1f4"/><path d="M44 106c22-8 52-8 76 10 24-18 54-18 76-10v10c-22-8-52-6-76 10-24-16-54-18-76-10z" fill="#d93a2f"/><text x="82" y="92" font-size="40" text-anchor="middle" fill="#0b2e44" font-family="Klee One,serif" font-weight="600">い</text><text x="158" y="92" font-size="40" text-anchor="middle" fill="#0b2e44" font-family="Klee One,serif" font-weight="600">あ</text><path d="m186 132 14-62 14 4-16 60-9 8z" fill="#ffd23f"/><path d="m200 70 2-9 14 4-2 9z" fill="#f58ab8"/>`),
-base('#8fd16b','#6cb750',`<path d="M88 138V58h64v80z" fill="#fff6dd"/><path d="M128 58h24v80h-24z" fill="#eed9a6"/><path d="m80 60 40-44 40 44z" fill="#d93a2f"/><path d="m120 16 40 44h-32z" fill="#b02a21"/><circle cx="120" cy="84" r="22" fill="#fff" stroke="#0b2e44" stroke-width="4"/><path d="M120 70v14l10 7" stroke="#0b2e44" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 138v-16a10 10 0 0 1 20 0v16z" fill="#7a4a2b"/><g font-family="Mochiy Pop One,sans-serif" font-size="28" fill="#0b2e44"><text x="48" y="136">3</text><text x="170" y="130">×7</text></g>`),
+base('#8fd16b','#6cb750',`<path d="M88 138V58h64v80z" fill="#fff6dd"/><path d="M128 58h24v80h-24z" fill="#eed9a6"/><path d="m80 60 40-44 40 44z" fill="#d93a2f"/><path d="m120 16 40 44h-32z" fill="#b02a21"/><circle cx="120" cy="84" r="22" fill="#fff" stroke="#0b2e44" stroke-width="4"/><path d="M120 70v14l10 7" stroke="#0b2e44" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M110 138v-16a10 10 0 0 1 20 0v16z" fill="#7a4a2b"/><g font-family="Mochiy Pop One,sans-serif" font-size="28" fill="#0b2e44"><text x="48" y="136">3</text><text x="170" y="130">+7</text></g>`),
 base('#b79af0','#9878db',`<g><path d="M60 134V94h32V80q-8-12 8-14 16 2 8 14v14h32v16q12-8 14 8-2 16-14 8v8z" fill="#ffd23f"/><path d="M112 94h32v16q12-8 14 8-2 16-14 8v8h-20z" fill="#e9b41f"/><path d="M144 134v-8q12 8 14-8-2-16-14-8V94h36v40z" fill="#4aa8e8"/><path d="M108 66V34h44v32h-12q8 12-8 14-16-2-8-14z" fill="#ff7d6b"/><path d="M134 34h18v32h-12z" fill="#e3604e"/></g><path d="M130 34V12l22 7-22 8" fill="#fff" stroke="#0b2e44" stroke-width="3"/>`),
 base('#5fcf9c','#3fb383',`<path d="M54 136 100 40h40l46 96z" fill="#a8705a"/><path d="M122 40h18l46 96h-40z" fill="#8a5645"/><path d="M100 40h40l8 18-12 10-10-10-12 14-10-12-12 2z" fill="#ff7d3d"/><path d="M112 34q-14-8-2-18 4-14 20-8 16 0 12 14 8 14-12 14z" fill="#fff"/><path d="M28 140h34M36 140l8-24M54 140l-8-24" stroke="#0b2e44" stroke-width="4"/><path d="m26 112 40-20 8 14-40 20z" fill="#ffd23f"/><path d="m60 95 10-6 9 16-10 5z" fill="#0b2e44"/><circle cx="196" cy="118" r="17" fill="#4aa8e8"/><path d="M186 108q12-4 10 8t-12 6zM204 112q8 4 6 14l-8-2z" fill="#8fd16b"/><path d="M196 135v12M184 147h24" stroke="#0b2e44" stroke-width="4"/>`)];
 const boat=`<svg class="boat" viewBox="0 0 120 110" aria-hidden="true"><path d="M62 8v64" stroke="#7a4a2b" stroke-width="5"/><path d="M66 12q36 18 38 50H66z" fill="#fff"/><path d="M58 22Q36 40 34 62h24z" fill="#ffe3a3"/><path d="M10 70h100q-6 28-26 30H36Q16 98 10 70" fill="#d93a2f"/><path d="M10 70h100l-3 10H13z" fill="#fff"/><path d="M0 100q15-10 30 0t30 0 30 0 30 0v10H0z" fill="var(--sea)"/></svg>`;
@@ -152,7 +159,7 @@ ${pencil(290,740,190,'#ffd23f','#e0ab1c')}${pencil(900,730,150,'#59c46b','#3d9a4
 <g><path d="M960 660V330h130v330z" fill="#fff6dd"/><path d="M1040 330h50v330h-50z" fill="#eed9a6"/><path d="m944 334 81-96 81 96z" fill="#d93a2f"/><path d="m1025 238 81 96h-66z" fill="#b02a21"/><circle cx="1025" cy="400" r="44" fill="#fff" stroke="#0b2e44" stroke-width="7"/><path d="M1025 372v28l20 13" stroke="#0b2e44" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M1002 660v-50a23 23 0 0 1 46 0v50z" fill="#7a4a2b"/></g>
 <g><path d="M60 640V520h150v120z" fill="#fff6dd"/><path d="m40 524 40-70h110l40 70z" fill="#4aa8e8"/><path d="M60 524h150v22q-12 14-25 0-12 14-25 0-12 14-25 0-12 14-25 0-12 14-25 0-12 14-25 0z" fill="#ff7d6b"/><rect x="82" y="566" width="60" height="44" rx="5" fill="#a9e2f7"/><rect x="158" y="562" width="36" height="78" rx="4" fill="#7a4a2b"/></g>
 <path d="M0 650q280-70 600-20t600-30v200H0z" fill="#8fd16b"/><path d="M0 735q300-60 640-20t560-15v100H0z" fill="#6cb750"/>
-${block(255,640,'7','#ff7d6b','#d95c4b')}${block(343,654,'3','#4aa8e8','#2d82bd')}${block(296,566,'×','#ffb43d','#d98f1c')}${block(846,660,'9','#b184e8','#8c5fc4')}
+${block(255,640,'7','#ff7d6b','#d95c4b')}${block(343,654,'3','#4aa8e8','#2d82bd')}${block(296,566,'＋','#ffb43d','#d98f1c')}${block(846,660,'9','#b184e8','#8c5fc4')}
 ${block(556,690,'5','#59c46b','#3d9a4e')}${put(1,435,668,96)}${put(14,670,680,90)}${put(3,852,562,86)}${put(10,70,676,100)}`),
 ()=>wrapBg('#d9c9fb','#fbe6f5',`${cloud(90,130,1.1)}${cloud(800,110,1,'b')}${jig(130,290,-14,'#ffd23f')}${jig(1010,250,18,'#ff7d6b')}${jig(60,470,24,'#59c46b')}
 <path d="M0 600q260-110 560-30t640-30v260H0z" fill="#c9b0f2"/>
@@ -409,41 +416,44 @@ const G={
 yomi:{i:0,t:'かんじの よみ',d:'せんの ところは なんと よむ？',b:YOMI,x:{h:'なんと よむ？'}},
 kaki:{i:0,t:'かんじ えらび',d:'あう かんじを えらぼう',b:KAKI,x:{h:'あう かんじは どれ？',k:1}},
 koto:{i:0,t:'ことわざ',d:'？に はいる ことばは？',b:KOTO,x:{h:'？に はいる ことばは？'}},
-calc:{i:1,t:'けいさん チャレンジ',d:'くくから ひっさん、（ ）の しきまで',mk:s=>{const k=R(2);
-if(s>4){const t=Math.min(6,(s-5)/3|0),c=R(7),a=rr(12,30+t*11),b=rr(3,9),e=rr(11,20+t*13);
-if(c==0)return num(`${a} × ${e}`,a*e);
-if(c==1){const x=rr(1000,3000+t*1100),y=rr(300,900+t*300);return R(2)?num(`${x} ＋ ${y}`,x+y):num(`${x+y} － ${y}`,x)}
-if(c==2)return num(`${a} ＋ ${b} × ${e}`,a+b*e,{n:`かけざんを さきに するよ。${b}×${e}＝${b*e}`});
-if(c==3)return num(`（${a} ＋ ${e}） × ${b}`,(a+e)*b,{n:`（ ）の なかを さきに するよ。${a}＋${e}＝${a+e}`});
-if(c==4)return num(`□ ＋ ${e*b} ＝ ${a+e*b}`,a,{h:'□に はいる かずは？',n:`${a+e*b}－${e*b}＝${a}`});
-if(c==5)return num(`${a*b} ÷ ${b}`,a,{n:`${b}×${a}＝${a*b} で たしかめよう`});
-return num(`${a/10} × ${b}`,a*b/10,{n:`${a}×${b}＝${a*b}。それを 10で わるよ`})}
-if(s==0){const a=rr(2,9),b=rr(2,9);return k?num(`${a} × ${b}`,a*b):num(`${a*b} ÷ ${a}`,b,{n:`${a}のだんで かんがえると ${a}×${b}＝${a*b}`})}
-if(s==1){const a=rr(120,780),b=rr(25,99);return k?num(`${a} ＋ ${b}`,a+b):num(`${a} － ${b}`,a-b)}
-if(s==2){if(k){const a=rr(12,49),b=rr(3,9);return num(`${a} × ${b}`,a*b,{n:`${a-a%10}×${b}＝${(a-a%10)*b}、${a%10}×${b}＝${a%10*b}。たすと ${a*b}`})}const a=rr(400,890),b=rr(120,390);return R(2)?num(`${a} ＋ ${b}`,a+b):num(`${a} － ${b}`,a-b)}
-if(s==3){if(k){const a=rr(112,389),b=rr(3,9);return num(`${a} × ${b}`,a*b)}const b=rr(3,9),c=rr(3,9),r=rr(1,b-1),f=(x,y)=>`${x} あまり ${y}`;return ch(`${b*c+r} ÷ ${b}`,f(c,r),[f(c-1,r+b),f(c+1,r),f(c,r+1)],{n:`${b}×${c}＝${b*c}、のこりは ${r}。あまりは わるかずより ちいさいよ`})}
-if(k){const a=rr(12,49),b=rr(11,29);return num(`${a} × ${b}`,a*b,{n:`${a}×${b-b%10}＝${a*(b-b%10)}${b%10?`、${a}×${b%10}＝${a*(b%10)}。たすと ${a*b}`:''}`})}
-const a=rr(11,89),b=rr(11,89),[x,y]=a>b?[a,b]:[b,a];return R(2)||a==b?num(`${a/10} ＋ ${b/10}`,(a+b)/10,{n:'しょうすうてんの いちを そろえて けいさんしよう'}):num(`${x/10} － ${y/10}`,(x-y)/10,{n:'しょうすうてんの いちを そろえて けいさんしよう'})}},
+calc:{i:1,t:'けいさん チャレンジ',d:'たしざんと ひきざん。だんだん おおきな かずに',mk:s=>{
+const pm=(a,b)=>R(2)?num(`${a} ＋ ${b}`,a+b):num(`${a+b} － ${b}`,a);
+if(s==0)return pm(rr(2,9),rr(2,9));
+if(s==1)return pm(rr(11,69),rr(3,19));
+if(s==2)return pm(rr(15,69),rr(15,69));
+if(s==3)return pm(rr(110,690),rr(15,99));
+if(s==4)return pm(rr(120,590),rr(110,390));
+const t=Math.min(8,(s-5)/3|0),c=R(7),a=rr(30,90+t*60),b=rr(12,50+t*40),e=rr(11,40+t*30);
+if(c==0)return pm(rr(1000,3000+t*800),rr(300,900+t*300));
+if(c==1)return num(`${a} ＋ ${b} ＋ ${e}`,a+b+e,{n:`${a}＋${b}＝${a+b}。それに ${e}を たすよ`});
+if(c==2)return num(`${a+b} － ${b} ＋ ${e}`,a+e,{n:`まえから じゅんばんに。${a+b}－${b}＝${a}`});
+if(c==3)return num(`${a+b+e} － （${b} ＋ ${e}）`,a,{n:`（ ）の なかを さきに するよ。${b}＋${e}＝${b+e}`});
+if(c==4)return R(2)?num(`□ ＋ ${b} ＝ ${a+b}`,a,{h:'□に はいる かずは？',n:`${a+b}－${b}＝${a}`}):num(`□ － ${b} ＝ ${a}`,a+b,{h:'□に はいる かずは？',n:`${a}＋${b}＝${a+b}`});
+if(c==5)return num(`${a+b+e} － ${b} － ${e}`,a,{n:`${a+b+e}－${b}＝${a+e}。そこから ${e}を ひくよ`});
+const x=rr(11,89+t*10),y=rr(11,89),m={n:'しょうすうてんの いちを そろえて けいさんしよう'};return R(2)?num(`${x/10} ＋ ${y/10}`,(x+y)/10,m):num(`${(x+y)/10} － ${y/10}`,x/10,m)}},
 time:{i:1,t:'とけいと じかん',d:'とけいを よんで こたえよう',mk:s=>{const st=s==1||s>2?1:5,t=R(720/st)*st,h=Math.floor(t/60),m=t%60,c={p:['c',h,m]},n={...c,n:`いまは ${T(t)}だよ`};
 if(s<2)return ch('とけいは なんじ なんぷん？',T(t),[T(t+60),T(t-60),T(t+(s?pick([5,-5,1]):10))],c);
 if(s==2||s==3&&R(2)){const d=s==2?pick([10,15,20,30,40]):rr(11,55),b=R(2),z=b?-d:d;return ch(`この じこくの ${pun(d)}${b?'まえ':'あと'}は？`,T(t+z),[T(t+z+10),T(t+z-5),T(t-z)],n)}
 if(s==3){const d=pick([20,25,35,40,45,50]);return num(`この じこくから ${T(t+d)}まで なんぷんかん？`,d,n)}
 const d=s<5?rr(35,115):rr(61,Math.min(300,110+(s-5)*12)),H=x=>`${x<60?'':(x/60|0)+'じかん '}${pun(x%60)}`;if(s>4&&d%60&&R(2)){const w=[d+10,d-10,d+60].map(x=>x%60?x:x+5);return ch(`この じこくから ${T(t+d)}まで どれだけ？`,H(d),w.map(H),n)}
 return R(2)?num(`この じこくから ${T(t+d)}まで なんぷんかん？`,d,n):ch(`この じこくの ${pun(d)}まえは？`,T(t-d),[T(t-d+10),T(t-d-60),T(t+d)],n)}},
-shop:{i:1,t:'おかいもの',d:'おつりや だいきんを けいさんしよう',mk:s=>{const[a,b]=shuf([['ノート',120],['えんぴつ',70],['けしゴム',90],['パン',150],['ジュース',130],['りんご',180],['ドーナツ',160],['おにぎり',140],['アイス',110],['グミ',80]]),u={u:'えん'},n=rr(2,s<3?4:6),p=a[1]*n,q=p+b[1];
-if(s==0)return num(`1こ ${a[1]}えんの ${a[0]}を ${n}こ かうと なんえん？`,p,{...u,n:`${a[1]}×${n}＝${p}`});
-if(s==1)return num(`${a[0]} ${a[1]}えんと ${b[0]} ${b[1]}えんを かって 500えん だすと おつりは？`,500-a[1]-b[1],{...u,n:`だいきんは ${a[1]+b[1]}えん`});
-if(s==2)return num(`1こ ${a[1]}えんの ${a[0]}を ${n}こ かって 1000えん だすと おつりは？`,1000-p,{...u,n:`だいきんは ${a[1]}×${n}＝${p}えん`});
-if(s>4&&R(3)){const m=rr(2,Math.min(8,3+(s-5)/3|0)),z=p+b[1]*m;if(R(2)){const o=pick([50,100,150]);return num(`1こ ${a[1]}えんの ${a[0]}を ${n}こと、${b[1]}えんの ${b[0]}を ${m}こ かうと、${o}えんびきに なりました。なんえん はらう？`,z-o,{...u,n:`${p}＋${b[1]*m}＝${z}えん。そこから ${o}えん ひくよ`})}const y=Math.ceil((z+1)/1000)*1000;return num(`1こ ${a[1]}えんの ${a[0]}を ${n}こと、${b[1]}えんの ${b[0]}を ${m}こ かって ${y}えん だすと おつりは？`,y-z,{...u,n:`だいきんは ${p}＋${b[1]*m}＝${z}えん`})}
-if(s>3&&R(2)){const y=pick([500,800,1000]),k=Math.floor(y/a[1]);return num(`${y}えんで 1こ ${a[1]}えんの ${a[0]}は なんこまで かえる？`,k,{u:'こ',n:`${a[1]}×${k}＝${a[1]*k}えん。あと 1こ かうと たりないよ`})}
-const y=q<1000?1000:2000;return num(`1こ ${a[1]}えんの ${a[0]}を ${n}こと、${b[1]}えんの ${b[0]}を 1こ かって ${y}えん だすと おつりは？`,y-q,{...u,n:`だいきんは ${a[1]}×${n}＋${b[1]}＝${q}えん`})}},
+shop:{i:1,t:'おかいもの',d:'おつりや だいきんを けいさんしよう',mk:s=>{const t=Math.min(8,Math.max(0,(s-5)/3|0)),I=shuf([['ノート',120],['えんぴつ',70],['けしゴム',90],['パン',150],['ジュース',130],['りんご',180],['ドーナツ',160],['おにぎり',140],['アイス',110],['グミ',80]]).map(([n,p])=>[n,s>4?p+10*rr(-2,6+t*4):p]);
+const buy=k=>{const w=I.slice(0,k);return{q:w.map(([n,p])=>`${p}えんの ${n}`).join('と、'),z:w.reduce((x,w)=>x+w[1],0),f:w.map(w=>w[1]).join('＋')}},u={u:'えん'};
+const sum=k=>{const b=buy(k);return num(`${b.q}を かうと ぜんぶで なんえん？`,b.z,{...u,n:`${b.f}＝${b.z}`})};
+const back=(k,y)=>{const b=buy(k);y??=Math.ceil((b.z+1)/500)*500;return num(`${b.q}を かって ${y}えん だすと おつりは？`,y-b.z,{...u,n:`だいきんは ${b.f}＝${b.z}えん。${y}－${b.z}＝${y-b.z}`})};
+if(s==0)return sum(2);if(s==1)return back(2,500);if(s==2)return sum(3);if(s==3)return back(3,1000);
+const c=R(s>4?4:2),b=buy(s>4?3:2);
+if(c==0){const h=b.z-10*rr(2,9);return num(`${b.q}を かいたいな。いま ${h}えん もっているよ。あと なんえん いる？`,b.z-h,{...u,n:`だいきんは ${b.f}＝${b.z}えん。${b.z}－${h}＝${b.z-h}`})}
+if(c==1){const[p,q]=I[0][1]>=I[1][1]?I:[I[1],I[0]];return num(`${p[1]}えんの ${p[0]}は、${q[1]}えんの ${q[0]}より なんえん たかい？`,p[1]-q[1],{...u,n:`${p[1]}－${q[1]}＝${p[1]-q[1]}`})}
+if(c==2){const o=pick([50,100,150]);return num(`${b.q}を かうと、${o}えんびきに なりました。なんえん はらう？`,b.z-o,{...u,n:`${b.f}＝${b.z}えん。そこから ${o}えん ひくよ`})}
+return back(R(2)+3)}},
 mem:{i:2,t:'なかま あわせ',d:'おなじ なかまや、しきと こたえを みつけよう',mem:1},
 seq:{i:2,t:'かずの ならび',d:'きまりを みつけて □に はいる かずは？',mk:s=>{let a,n;const k=R(2),d=rr(3,12),z=rr(1,20);
 if(s==0)a=sq(i=>z+d*i),n=`${d}ずつ ふえているよ`;
-else if(s==1)k?(a=sq(i=>z+d*(5-i)),n=`${d}ずつ へっているよ`):(a=sq(i=>(z%5+1)*2**i),n='2ばいに なっていくよ');
+else if(s==1)(a=sq(i=>z+d*(5-i)),n=`${d}ずつ へっているよ`);
 else if(s==2){const e=rr(1,5),f=e+rr(2,5);a=run(z,i=>i%2?f:e);n=`${e}ふえる、${f}ふえる の くりかえしだよ`}
 else if(s==3){if(k){const e=rr(1,5);a=run(z,i=>e+i);n='ふえる かずが 1ずつ おおきく なるよ'}else{const e=rr(1,4),f=e+rr(1,3);a=run(z,i=>e+i*(f-e));n=`ふえる かずが ${f-e}ずつ おおきく なるよ`}}
-else if(s>4&&R(3)){const t=Math.min(8,(s-5)/3|0),c=R(5),e=rr(2,5+t);if(c==0){a=sq(i=>(e+i)**2);n=`${e}×${e}、${e+1}×${e+1}、${e+2}×${e+2}… と なっているよ`}else if(c==1){a=run(rr(1,6),()=>0);for(let i=1;i<6;i++)a[i]=a[i-1]*2+1;n='2ばいして 1を たすと つぎの かずだよ'}else if(c==2){const z=rr(80,140+t*20);a=run(z,i=>-(e+i));n='へる かずが 1ずつ おおきく なるよ'}else if(c==3){const u=rr(1,20),v=rr(2,9+t),w=rr(40,80);a=sq(i=>i%2?w-v*(i>>1):u+v*(i>>1));n=`1つ とばしで みてね。${v}ふえる れつと ${v}へる れつが あるよ`}else{const u=rr(13,25+t*8),z=rr(20,90+t*20);a=sq(i=>z+u*i);n=`${u}ずつ ふえているよ`}}
+else if(s>4&&R(3)){const t=Math.min(8,(s-5)/3|0),c=R(5),e=rr(2,5+t);if(c==0){a=run(rr(1,9),i=>e+i*2);n='ふえる かずが 2ずつ おおきく なるよ'}else if(c==1){const u=rr(11,20+t*6),v=rr(3,9),z=u*3+rr(10,60+t*20);a=run(z,i=>i%2?v:-u);n=`${u}へる、${v}ふえる の くりかえしだよ`}else if(c==2){const z=rr(80,140+t*20);a=run(z,i=>-(e+i));n='へる かずが 1ずつ おおきく なるよ'}else if(c==3){const u=rr(1,20),v=rr(2,9+t),w=rr(40,80);a=sq(i=>i%2?w-v*(i>>1):u+v*(i>>1));n=`1つ とばしで みてね。${v}ふえる れつと ${v}へる れつが あるよ`}else{const u=rr(13,25+t*8),z=rr(20,90+t*20);a=sq(i=>z+u*i);n=`${u}ずつ ふえているよ`}}
 else if(k){a=[rr(1,5),rr(2,7)];while(a.length<6)a.push(a.at(-1)+a.at(-2));n='まえの 2つの かずを たすと つぎの かずに なるよ'}else{const u=rr(6,12),v=rr(2,4);a=run(z,i=>i%2?-v:u);n=`${u}ふえる、${v}へる の くりかえしだよ`}
 const y=rr(s>2?4:3,5),r=a[y];return num(a.map((x,i)=>i==y?'<mark>□</mark>':x).join('、'),r,{n})}},
 fig:{i:2,t:'くるくる かたち',d:'まわすと おなじに なるのは どれ？',mk:s=>{let c=s<5?SH[pick(SI[s])]:grow(Math.min(8,6+(s-5)/4|0));if(R(2))c=mir(c);c=turn(c,R(4));const J=ori,g=J(turn(c,rr(1,3))),m=mir(c),k=R(4);
@@ -457,7 +467,9 @@ const ISLE=['ことばじま','かずじま','パズルじま','ちしきじま'
 /* ほぞん */
 const KEY='manabijima1';let D={stars:0,miss:[],snd:1};
 try{D={...D,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-if(!(D.ver>=2))D.miss=[];D.ver=3;D.st??={};D.rec??=[];
+if(!(D.ver>=2))D.miss=[];D.ver=3;D.miss=D.miss.filter(q=>!/[×÷]|こ かって|こと、/.test(q.q+(q.n||'')));D.st??={};D.rec??=[];
+/* スタンプ [ゲーム, ステージ, 日づけ]。はじめて クリアした ステージごとに 1こ。まえに クリアした 分も 入れる */
+D.sp??=Object.entries(D.st).flatMap(([g,a])=>a.flatMap((n,l)=>n>=6?[[g,l,'']]:[]));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch{}};
 const MAX=96,open=g=>{const a=D.st[g]||[];let n=0;while(a[n]>=6)n++;return n},medal=n=>n>=8?3:n>=7?2:n>=6?1:0,crowns=()=>Object.values(D.st).reduce((n,a)=>n+a.filter((x,i)=>isB(i)&&x>=6).length,0);
 const got=()=>Math.min(MAX,Math.floor(D.stars/10));
@@ -488,7 +500,7 @@ return fresh(8,()=>one(g,k))};
 const mix=()=>{const ids=shuf(Object.keys(G).filter(g=>g!='mem'));return fresh(8,i=>one(ids[i],rr(0,Math.max(0,lev(open(ids[i]))-1))))};
 /* なかま あわせ：すすむと「しきと こたえ」「えいごと にほんご」も 出る */
 const deal=l=>{const k=lev(l),kind=k<5?0:k%3,n=kind?Math.min(10,6+((k-5)/3|0)):isB(l)&&l<6?14:PAIR[Math.min(4,k)];let p;
-if(kind==1){const m=new Map;while(m.size<n){const a=rr(2,9),b=rr(2,9);m.set(a*b,`${a}×${b}`)}p=[...m].map(([a,b])=>[b,a])}
+if(kind==1){const m=new Map;while(m.size<n){const a=rr(3,19),b=rr(2,9);R(2)?m.set(a+b,`${a}＋${b}`):m.set(a,`${a+b}－${b}`)}p=[...m].map(([a,b])=>[b,a])}
 else if(kind==2)p=shuf(EN.flatMap(c=>c.w).filter(w=>w[0].length<7&&w[1].length<6)).slice(0,n);
 else p=shuf([...Array(24).keys()]).slice(0,n).map(i=>[i,i]);
 const c=shuf(p.flatMap((w,i)=>[[i,w[0]],[i,w[1]]]));return{kind,c:c.map(x=>x[0]),tx:c.map(x=>x[1])}};
@@ -502,7 +514,7 @@ if(S.i<S.n)S.res.push(ok?1:0);
 if(ok){if(S.g=='miss'&&S.i<S.n)D.miss=D.miss.filter(m=>!same(m,q))}
 else{if(!D.miss.some(m=>same(m,q)))D.miss=[q,...D.miss].slice(0,40);if(S.i<S.n)S.qs.push({...q})}
 save();snd(ok);draw();$('#next')?.focus({preventScroll:true});$('#next')?.scrollIntoView({block:'nearest'})};
-const finish=n=>{const old=got();D.stars+=n;const lv=S.g in G,was=lv?open(S.g):0;if(lv){const a=D.st[S.g]=[...(D.st[S.g]||[])];for(let i=0;i<=S.l;i++)a[i]??=0;a[S.l]=Math.max(a[S.l],n)}save();S={v:'end',g:S.g,l:S.l,lv,up:lv&&open(S.g)>was,n,max:S.n||8,wr:(S.qs||[]).slice(0,S.n).filter((q,i)=>!S.res[i]),turn:S.turn,neu:got()>old?got()-1:-1};snd(1);draw();scrollTo(0,0)};
+const finish=n=>{const old=got();D.stars+=n;const lv=S.g in G,was=lv?open(S.g):0;if(lv){const a=D.st[S.g]=[...(D.st[S.g]||[])];for(let i=0;i<=S.l;i++)a[i]??=0;if(n>=6&&a[S.l]<6){const t=new Date;D.sp.push([S.g,S.l,`${t.getMonth()+1}/${t.getDate()}`]);S.sp=D.sp.length}a[S.l]=Math.max(a[S.l],n)}save();S={v:'end',g:S.g,l:S.l,lv,sp:S.sp||0,up:lv&&open(S.g)>was,n,max:S.n||8,wr:(S.qs||[]).slice(0,S.n).filter((q,i)=>!S.res[i]),turn:S.turn,neu:got()>old?got()-1:-1};snd(1);draw();scrollTo(0,0)};
 const next=()=>{if(S.pick==null)return;if(++S.i>=S.qs.length)return finish(S.res.filter(Boolean).length);S.pick=null;S.inp='';draw();scrollTo(0,0)};
 const flip=i=>{if(S.up.length>1||S.up.includes(i)||S.done.includes(i))return;S.up.push(i);
 if(S.up.length==2){S.turn++;const[a,b]=S.up;if(S.c[a]===S.c[b]){S.done.push(a,b);S.up=[];snd(1);if(S.done.length==S.c.length){draw();tm=setTimeout(()=>{const n=S.c.length/2;finish(S.turn<=n*1.7?8:S.turn<=n*2.3?7:6)},900);return}}else tm=setTimeout(()=>{S.up=[];draw()},1000)}
@@ -513,37 +525,43 @@ const key=k=>{if(S.pick!=null)return;if(k=='del')S.inp=S.inp.slice(0,-1);else if
 const bar=(t,b)=>`<header class="top"><div class="tools"><button class="btn sub" data-go="${b}">もどる</button></div><h2>${t}</h2><span class="stars" aria-label="ほし ${D.stars}こ">${star}${D.stars}</span></header>`;
 const mark=s=>s.replace(/【(.+?)】/g,'<mark>$1</mark>');
 const show=q=>q.f?'':q.a+(q.u||'');
+const ICON={yomi:'<path d="M20 10q-8-6-16-4v24q8-2 16 4 8-6 16-4V6q-8-2-16 4v24"/>',kaki:'<path d="m5 35 3-11L26 6l8 8-18 18zM22 10l8 8"/>',koto:'<path d="M4 6h32v21H19l-8 8v-8H4zM12 14h16M12 20h10"/>',calc:'<path d="M11 4v14M4 11h14M23 11h14M4 27h32M4 34h32"/>',time:'<circle cx="20" cy="20" r="16"/><path d="M20 10v10l7 5"/>',shop:'<path d="M5 14h30l-3 22H8zM13 18v-6q0-8 7-8t7 8v6"/>',mem:'<path d="M4 12h18v24H4zM14 12V4h22v24H22"/>',seq:'<text x="20" y="28">123</text>',fig:'<path d="M9 4h11v21h14v11H9zM9 14.500h11M9 25h11v11"/>',eng:'<text x="20" y="28">ABC</text>',iki:'<path d="M20 20q-11 4-9 12 3 5 9 2 6 3 9-2 2-8-9-12"/><circle cx="7" cy="18" r="3"/><circle cx="15" cy="9" r="3.500"/><circle cx="25" cy="9" r="3.500"/><circle cx="33" cy="18" r="3"/>',jp:'<circle cx="20" cy="20" r="16"/><path d="M4 20h32M20 4q-13 16 0 32 13-16 0-32"/>'};
+const SHORT={yomi:'よみ',kaki:'かんじ',koto:'ことわざ',calc:'けいさん',time:'とけい',shop:'かいもの',mem:'なかま',seq:'かず',fig:'かたち',eng:'えいご',iki:'いきもの',jp:'せかい'};
+const stamp=([g,l,d],i)=>{const b=isB(l),c=b?'#b87800':['#d93a2f','#1f78b4','#7a4fc0','#1f8a4c'][G[g].i];return `<svg viewBox="0 0 100 100" role="img" aria-label="${G[g].t} ${sn(l)} クリア" style="transform:rotate(${(i*37)%25-12}deg)"><g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46" stroke-width="5" ${b?'fill="#ffe9a3"':''}/><circle cx="50" cy="50" r="39" stroke-width="1.800"/><g transform="translate(30 ${b?24:17})" stroke-width="3.200" font-size="17" font-weight="900" text-anchor="middle">${ICON[g].replace('<text','<text fill="'+c+'" stroke="none"')}</g></g>${b?`<path d="m36 22-3-12 9 5 8-9 8 9 9-5-3 12z" fill="${c}"/>`:''}<g fill="${c}" text-anchor="middle" font-family="Mochiy Pop One,sans-serif"><text x="50" y="80" font-size="${l>98?17:23}">${l+1}</text></g></svg>`};
 const lock='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4" y="11" width="16" height="11" rx="3" fill="currentColor"/></svg>';
 const boss=(g,l)=>72+(Object.keys(G).indexOf(g)*5+7+(l/6|0)*7)%24,sn=l=>`ステージ${l+1}${isB(l)?' ボス':''}`;
 const V={
-home:()=>`<div class="wrap"><header class="top"><h1>まなびじま たんけん</h1><div class="tools"><span class="stars" aria-label="ほし ${D.stars}こ">${star}${D.stars}</span><button class="btn sub" data-go="book">シールちょう ${got()}まい</button><button class="btn sub" data-snd>おと ${D.snd?'あり':'なし'}</button></div></header>
+home:()=>`<div class="wrap"><header class="top"><h1>まなびじま たんけん</h1><div class="tools"><span class="stars" aria-label="ほし ${D.stars}こ">${star}${D.stars}</span><button class="btn sub" data-go="book">シールちょう ${got()}まい</button><button class="btn sub" data-go="stamp">スタンプ ${D.sp.length}こ</button><button class="btn sub" data-snd>おと ${D.snd?'あり':'なし'}</button></div></header>
 <div class="isles">${ISLE.map((n,i)=>`<button data-isle="${i}">${ART[i]}<b>${n}</b><span>${SUB[i]}</span><em>クリア ${Object.keys(G).filter(g=>G[g].i==i).reduce((a,g)=>a+open(g),0)} ステージ</em></button>`).join('')}</div></div>
 <div class="deck"><div class="wrap">${boat}<div><h3>どの しまへ いく？</h3><p>1かい 8もん。ほし ${got()<MAX?`あと ${10-D.stars%10}こで あたらしい シールが もらえるよ`:'シールは ぜんぶ そろったよ！'}</p></div><button class="btn" data-g="mix" data-l="0">おまかせ 8もん</button>${D.miss.length?`<button class="btn sub" data-g="miss" data-l="0">にがて ふくしゅう ${D.miss.length}もん</button>`:''}</div></div>`,
-isle:()=>`<div class="wrap">${bar(ISLE[S.i],'home')}<div class="isle">${ART[S.i]}<div class="games">${Object.entries(G).filter(([,g])=>g.i==S.i).map(([k,g])=>`<section class="game"><h3>${g.t}</h3><p>${g.d}</p>${(()=>{const o=open(k),top=o/6|0,w=Math.min(S.pg?.[k]??top,top);return `<nav><button data-pg="${k}" data-w="${w-1}" ${w?'':'disabled'} aria-label="まえの ワールド">◀</button><b>ワールド ${w+1}</b><button data-pg="${k}" data-w="${w+1}" ${w<top?'':'disabled'} aria-label="つぎの ワールド">▶</button></nav><ol>${sq(i=>{const l=w*6+i,ok=l<=o,m=medal((D.st[k]||[])[l]||0);return `<li><button class="${isB(l)?'bs ':''}${!ok?'lk':l==o?'now':'dn'}" ${ok?`data-g="${k}" data-l="${l}"`:'disabled'} aria-label="${g.t} ${sn(l)} ${ok?(m?'クリア':'ちょうせんできる'):'まだ ひらいていない'}">${isB(l)?mon(boss(k,l)):ok?l+1:lock}</button><span aria-hidden="true">${[1,2,3].map(x=>`<i class="${x<=m?'y':''}"></i>`).join('')}</span></li>`}).join('')}</ol>`})()}</section>`).join('')}<p class="note">8もんの うち 6もん せいかいで つぎの ステージが ひらくよ。6つごとに ボスが でるよ。ステージは ずっと つづくよ！</p></div></div></div>`,
+isle:()=>`<div class="wrap">${bar(ISLE[S.i],'home')}<div class="isle">${ART[S.i]}<div class="games">${Object.entries(G).filter(([,g])=>g.i==S.i).map(([k,g])=>`<section class="game"><h3>${g.t}</h3><p>${g.d}</p>${(()=>{const o=open(k),top=o/6|0,w=Math.min(S.pg?.[k]??top,top);return `<nav class="pg"><button data-pg="${k}" data-w="${w-1}" ${w?'':'disabled'} aria-label="まえの ワールド">◀</button><b>ワールド ${w+1}</b><button data-pg="${k}" data-w="${w+1}" ${w<top?'':'disabled'} aria-label="つぎの ワールド">▶</button></nav><ol>${sq(i=>{const l=w*6+i,ok=l<=o,m=medal((D.st[k]||[])[l]||0);return `<li><button class="${isB(l)?'bs ':''}${!ok?'lk':l==o?'now':'dn'}" ${ok?`data-g="${k}" data-l="${l}"`:'disabled'} aria-label="${g.t} ${sn(l)} ${ok?(m?'クリア':'ちょうせんできる'):'まだ ひらいていない'}">${isB(l)?mon(boss(k,l)):ok?l+1:lock}</button><span aria-hidden="true">${[1,2,3].map(x=>`<i class="${x<=m?'y':''}"></i>`).join('')}</span></li>`}).join('')}</ol>`})()}</section>`).join('')}<p class="note">8もんの うち 6もん せいかいで つぎの ステージが ひらくよ。6つごとに ボスが でるよ。ステージは ずっと つづくよ！</p></div></div></div>`,
 play:()=>{const q=S.qs[S.i],d=S.pick!=null,pic=q.p?(q.p[0]=='c'?clock(q.p[1],q.p[2]):poly(q.p[1])):'';
 const name=S.g=='mix'?'おまかせ':S.g=='miss'?'にがて ふくしゅう':`${G[S.g].t}<small>${sn(S.l)}</small>`;const hit=S.res.filter(Boolean).length;
 return `<div class="wrap">${bar(name,S.g=='mix'||S.g=='miss'?'home':'isle')}<div class="quiz"><div class="bar" aria-hidden="true">${Array.from({length:S.n},(_,i)=>`<i class="${i<S.res.length?(S.res[i]?'o':'x'):''} ${i==S.i?'n':''}"></i>`).join('')}</div>
 <p>${S.i<S.n?`${S.i+1}もんめ / ${S.n}もん`:'まちがえた もんだいに もういちど！'}</p>
-${S.g in G&&isB(S.l)?`<div class="boss ${d&&S.ok?'ouch':''}">${mon(boss(S.g,S.l))}<div><b>ボス ${NAMES[boss(S.g,S.l)%24]}</b><p>${hit>=6?'まいった！ きみの かち！':`あと ${6-hit}もん せいかいで かち`}</p><div class="hp"><i style="width:${Math.max(0,6-hit)/6*100}%"></i></div></div></div>`:''}<div class="q">${q.h?`<p class="hint">${q.h}</p>`:''}<p class="t">${mark(q.q)}${q.num&&/[×÷＋－]/.test(q.q)&&!q.u&&!q.q.includes('＝')?' ＝':''}</p>${pic}${q.s&&voice()?`<button class="btn sub" data-say="${q.s}" style="box-shadow:inset 0 0 0 3px var(--line);margin-top:8px">はつおんを きく</button>`:''}${q.num?`<p class="ans" aria-live="polite">${S.inp}</p>`:''}</div>
+${S.g in G&&isB(S.l)?`<div class="boss ${d&&S.ok?'ouch':''}">${mon(boss(S.g,S.l))}<div><b>ボス ${NAMES[boss(S.g,S.l)%24]}</b><p>${hit>=6?'まいった！ きみの かち！':`あと ${6-hit}もん せいかいで かち`}</p><div class="hp"><i style="width:${Math.max(0,6-hit)/6*100}%"></i></div></div></div>`:''}<div class="q">${q.h?`<p class="hint">${q.h}</p>`:''}<p class="t">${mark(q.q)}${q.num&&/[＋－]/.test(q.q)&&!q.u&&!q.q.includes('＝')?' ＝':''}</p>${pic}${q.s&&voice()?`<button class="btn sub" data-say="${q.s}" style="box-shadow:inset 0 0 0 3px var(--line);margin-top:8px">はつおんを きく</button>`:''}${q.num?`<p class="ans" aria-live="polite">${S.inp}</p>`:''}</div>
 ${q.num?(d?'':`<div class="pad">${[7,8,9,4,5,6,1,2,3,'.',0].map(k=>`<button data-k="${k}">${k}</button>`).join('')}<button data-k="del">けす</button><button class="go" data-k="ok" style="grid-column:1/-1">こたえる</button></div>`)
 :`<div class="opts ${q.k?'kan':''} ${q.L?'lng':''}">${q.o.map((o,i)=>`<button data-o="${i}" ${d?'disabled':''} class="${d?(o==q.a?'good':o==S.pick?'bad':''):''}"><small>${i+1}</small>${q.f?poly(JSON.parse(o)):o}</button>`).join('')}</div>`}
-<div class="fb${d?' fbx':''}" role="status">${d?`<p><b class="${S.ok?'okc':'ngc'}">${S.ok?'せいかい！':'おしい！'}</b> ${S.ok||q.f?'':`こたえは「${show(q)}」。`}<br>${q.n||''}</p><button class="btn" id="next">つぎへ</button>`:''}</div></div></div>`},
+<div class="fb${d?' fbx':''}" role="status">${d?`<p><b class="${S.ok?'okc':'ngc'}">${S.ok?'せいかい！':'ざんねん！'}</b> ${S.ok||q.f?'':`こたえは「${show(q)}」。`}<br>${q.n||''}</p><button class="btn" id="next">つぎへ</button>`:''}</div></div></div>`},
 mem:()=>`<div class="wrap">${bar(`${G.mem.t}<small>${sn(S.l)}</small>`,'isle')}<div class="quiz"><p style="margin-top:12px">めくった かず ${S.turn}かい・みつけた ${S.done.length/2}/${S.c.length/2}くみ</p><div class="mem ${S.c.length>16?'big':''}">${S.c.map((c,i)=>{const u=S.up.includes(i)||S.done.includes(i);return `<button data-f="${i}" class="${u?'up':''} ${S.done.includes(i)?'done':''}" aria-label="${i+1}まいめ ${u?(S.kind?S.tx[i]:NAMES[S.tx[i]]):'うらむき'}">${u?(S.kind?`<b>${S.tx[i]}</b>`:mon(S.tx[i])):''}</button>`}).join('')}</div></div></div>`,
 end:()=>`<div class="wrap">${bar('けっか','home')}<div class="end">${mon(S.neu>=0?S.neu:Math.max(0,got()-1))}
-${S.g=='mem'?`<p>${S.turn}かいで ぜんぶ みつけたよ！</p>`:`<p class="num">${S.n}<span style="font-size:32px"> / ${S.max}</span></p>`}<h2>${S.lv?(S.n>=6?(isB(S.l)?'ボスに かった！ おうかん ゲット！':`${sn(S.l)} クリア！`):`あと ${6-S.n}もんで クリア！`):S.n==S.max?'パーフェクト！':'ナイス ちょうせん！'}</h2>${S.up?`<p>${sn(S.l+1)}が ひらいたよ</p>`:''}<p>ほしを ${S.n}こ もらったよ</p>${S.neu>=0?`<p><b>あたらしい なかま「${nm(S.neu)}」の シールを ゲット！</b></p>`:''}
-<div class="row">${S.lv&&open(S.g)>S.l?`<button class="btn" data-g="${S.g}" data-l="${S.l+1}">つぎの ステージへ</button>`:''}<button class="btn ${S.lv&&open(S.g)>S.l?'sub':''}" data-g="${S.g}" data-l="${S.l}" ${S.g=='miss'&&!D.miss.length?'hidden':''}>もう1かい</button>${S.lv?`<button class="btn sub" data-go="isle">ステージを えらぶ</button>`:''}<button class="btn sub" data-go="home">ちずへ</button></div>
+${S.g=='mem'?`<p>${S.turn}かいで ぜんぶ みつけたよ！</p>`:`<p class="num">${S.n}<span style="font-size:32px"> / ${S.max}</span></p>`}<h2>${S.lv?(S.n>=6?(isB(S.l)?'ボスに かった！ おうかん ゲット！':`${sn(S.l)} クリア！`):`あと ${6-S.n}もんで クリア！`):S.n==S.max?'パーフェクト！':'ナイス ちょうせん！'}</h2>${S.up?`<p>${sn(S.l+1)}が ひらいたよ</p>`:''}${S.sp?`<div class="get">${stamp(D.sp[S.sp-1],S.sp-1)}<p><b>スタンプを ゲット！</b><br>${S.sp%10?`カード いっぱいまで あと ${10-S.sp%10}こ`:'カードが いっぱいに なったよ！'}</p></div>`:''}<p>ほしを ${S.n}こ もらったよ</p>${S.neu>=0?`<p><b>あたらしい なかま「${nm(S.neu)}」の シールを ゲット！</b></p>`:''}
+<div class="row">${S.lv&&open(S.g)>S.l?`<button class="btn" data-g="${S.g}" data-l="${S.l+1}">つぎの ステージへ</button>`:''}<button class="btn ${S.lv&&open(S.g)>S.l?'sub':''}" data-g="${S.g}" data-l="${S.l}" ${S.g=='miss'&&!D.miss.length?'hidden':''}>もう1かい</button>${S.lv?`<button class="btn sub" data-go="isle">ステージを えらぶ</button>`:''}${S.sp?`<button class="btn sub" data-go="stamp">スタンプカード</button>`:''}<button class="btn sub" data-go="home">ちずへ</button></div>
 ${S.wr.length?`<div class="rev"><h3>おさらい</h3>${S.wr.map(q=>`<p>${mark(q.q)} → <b>${q.f?'まわした かたち':show(q)}</b></p>`).join('')}</div>`:''}</div></div>`,
+stamp:()=>{const n=D.sp.length,top=Math.max(0,Math.ceil(n/10)-1),c=Math.min(S.card??top,top),a=D.sp.slice(c*10,c*10+10);
+return `<div class="wrap">${bar('スタンプカード','home')}<section class="card"><nav class="pg"><button data-card="${c-1}" ${c?'':'disabled'} aria-label="まえの カード">◀</button><h3>${c+1}まいめ</h3><button data-card="${c+1}" ${c<top?'':'disabled'} aria-label="つぎの カード">▶</button></nav>
+<ol>${sq(i=>`<li>${a[i]?`${stamp(a[i],c*10+i)}<b>${SHORT[a[i][0]]}</b><span>${a[i][2]}</span>`:`<em>${i+1}</em>`}</li>`,10).join('')}</ol>${a.length==10?'<p class="full">いっぱい あつまったね！ たいへん よく できました</p>':`<p>ステージを クリアすると 1こ おせるよ。あと ${10-a.length}こで いっぱい！</p>`}</section><p class="note" style="max-width:640px;margin:18px auto 0">ぜんぶで ${n}この スタンプが あるよ。きんいろは ボスに かった しるし！</p></div>`},
 book:()=>`<div class="wrap">${bar('シールちょう','home')}<p style="margin-top:14px">ほし 10こごとに なかまが 1ぴき ふえるよ。ボスの おうかん ${crowns()}こ</p><div class="book">${Array.from({length:Math.min(MAX,24*((got()/24|0)+1))},(_,i)=>`<div class="${i<got()?'':'no'}">${mon(i)}${i<got()?nm(i):'？？？'}</div>`).join('')}</div></div>`};
 const draw=()=>{$('#app').innerHTML=V[S.v]();setBg()};
 const go=v=>{clearTimeout(tm);S=v=='isle'?{v,i:G[S.g].i}:{v};draw();scrollTo(0,0)};
 $('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(b.id=='next')next();else if(d.go)go(d.go);else if(d.pg){S.pg={...S.pg,[d.pg]:+d.w};const y=scrollY;draw();scrollTo(0,y)}else if(d.isle){S={v:'isle',i:+d.isle};draw();scrollTo(0,0)}else if(d.g)begin(d.g,+d.l);else if(d.o)answer(S.qs[S.i].o[d.o]);else if(d.k)key(d.k);else if(d.f)flip(+d.f);else if(d.say)say(d.say);else if('snd'in d){D.snd=D.snd?0:1;save();draw();snd(1)}});
+if(b.id=='next')next();else if(d.go)go(d.go);else if(d.pg){S.pg={...S.pg,[d.pg]:+d.w};const y=scrollY;draw();scrollTo(0,y)}else if(d.card){S.card=+d.card;draw()}else if(d.isle){S={v:'isle',i:+d.isle};draw();scrollTo(0,0)}else if(d.g)begin(d.g,+d.l);else if(d.o)answer(S.qs[S.i].o[d.o]);else if(d.k)key(d.k);else if(d.f)flip(+d.f);else if(d.say)say(d.say);else if('snd'in d){D.snd=D.snd?0:1;save();draw();snd(1)}});
 addEventListener('keydown',e=>{if(S.v!='play'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const q=S.qs[S.i];
 if(S.pick!=null){if(e.key=='Enter'){e.preventDefault();next()}return}
 if(q.num){if(/^[0-9.]$/.test(e.key))key(e.key);else if(e.key=='Backspace'){e.preventDefault();key('del')}else if(e.key=='Enter'&&S.inp){e.preventDefault();key('ok')}}
 else if(/^[1-4]$/.test(e.key)&&q.o[e.key-1]!=null)answer(q.o[e.key-1])});
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
-const start=d=>{if(d?.v&&V[d.v]&&(d.v!='mem'||d.tx))S=d;if(S.v=='mem'){S.up=[];if(S.done.length==S.c.length)S={v:'home'}}draw()};
+const start=d=>{if(d?.v&&V[d.v]&&!/[×÷]/.test(JSON.stringify(d))&&(d.v!='mem'||d.tx))S=d;if(S.v=='mem'){S.up=[];if(S.done.length==S.c.length)S={v:'home'}}draw()};
 h?.ready?h.ready(start):start(h?.data);
 try{speechSynthesis.getVoices()}catch{}
 }
